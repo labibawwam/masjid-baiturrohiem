@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #09090b; 
+  --color-primary: #15803d; 
+  --color-accent: #bef264;
+}
+
+@theme inline {
+  --font-montserrat: var(--font-montserrat);
+  --font-poppins: var(--font-poppins);
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+}
+
+@layer base {
+  body {
+    /* Font Default: Poppins (Nyaman dibaca) */
+    font-family: var(--font-poppins), sans-serif;
+    @apply bg-white text-zinc-600 antialiased;
+  }
+
+  /* Judul: Montserrat (Tegas & Bold) */
+  h1, h2, h3, h4 {
+    font-family: var(--font-montserrat), sans-serif;
+    @apply font-black tracking-tight text-zinc-950 leading-tight;
+  }
+
+  h1 { @apply text-6xl md:text-8xl; }
+  
+  p { @apply leading-relaxed; }
+
+  /* Tombol & Navigasi: Poppins SemiBold */
+  a, button {
+    @apply font-semibold transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+  /* Supaya angka di Jadwal Salat rapi */
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+}
